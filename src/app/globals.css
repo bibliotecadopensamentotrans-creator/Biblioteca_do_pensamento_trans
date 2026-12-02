@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #faf8f6;
+  --surface: #ffffff;
+  --foreground: #1b1b2f;
+  --foreground-soft: #4a4a63;
+  --border: #e4dfd9;
+
+  --trans-blue: #5bcefa;
+  --trans-pink: #f5a9b8;
+  --blue-tint: #ddf3fc;
+  --pink-tint: #fbe3e9;
+
+  --blue-ink: #0b6a94;
+  --pink-ink: #b0305a;
+
+  --nb-purple: #9c59d1;
+  --nb-purple-ink: #6e2fa3;
+  --nb-yellow: #fcf434;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-border: var(--border);
+  --color-trans-blue: var(--trans-blue);
+  --color-trans-pink: var(--trans-pink);
+  --color-blue-tint: var(--blue-tint);
+  --color-pink-tint: var(--pink-tint);
+  --color-blue-ink: var(--blue-ink);
+  --color-pink-ink: var(--pink-ink);
+  --color-nb-purple: var(--nb-purple);
+  --color-nb-purple-ink: var(--nb-purple-ink);
+  --color-nb-yellow: var(--nb-yellow);
+
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue-ink);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .trans-stripe {
+    height: 0.5rem;
+    background: linear-gradient(
+      to bottom,
+      var(--trans-blue) 0 20%,
+      var(--trans-pink) 20% 40%,
+      #ffffff 40% 60%,
+      var(--trans-pink) 60% 80%,
+      var(--trans-blue) 80% 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

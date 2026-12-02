@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# dados do acervo
+/data/
+/acervo-pdfs/
+/public/arquivos/
+*.xlsx
+*.csv
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
